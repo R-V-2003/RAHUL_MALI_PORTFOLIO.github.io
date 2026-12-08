@@ -3,7 +3,7 @@
 Welcome to the source code of my personal portfolio. If you're looking for standard corporate jargon and boring layouts, you're in the wrong place. 
 
 ## 🚀 Live Demo
-[View the Live Portfolio](https://r-v-2003.github.io/RAHUL_MALI_PORTFOLIO.github.io/)
+[View the Live Portfolio](https://rahul-mali-portfolio-github-io.vercel.app/)
 
 ## 🛠️ What's Inside?
 - **HTML5 & CSS3**: Hand-crafted layouts built to perfection without relying on a massive framework.

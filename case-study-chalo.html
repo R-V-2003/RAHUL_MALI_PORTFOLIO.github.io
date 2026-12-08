@@ -222,9 +222,9 @@
         </p>
         <dl class="cs-hero-meta">
           <div class="cs-hero-meta-item"><dt>Role</dt><dd>Founder & Full-Stack</dd></div>
-          <div class="cs-hero-meta-item"><dt>Timeline</dt><dd>Q2 2026</dd></div>
-          <div class="cs-hero-meta-item"><dt>Stack</dt><dd>React &middot; Node.js &middot; AWS</dd></div>
-          <div class="cs-hero-meta-item"><dt>Deployment</dt><dd>AWS ECS via Actions</dd></div>
+          <div class="cs-hero-meta-item"><dt>Timeline</dt><dd>2025 &ndash; 2026</dd></div>
+          <div class="cs-hero-meta-item"><dt>Stack</dt><dd>Vite &middot; Node.js &middot; SQLite &middot; Leaflet</dd></div>
+          <div class="cs-hero-meta-item"><dt>Deployment</dt><dd>Docker + Valhalla &middot; Android APK</dd></div>
         </dl>
       </div>
     </section>
@@ -312,31 +312,31 @@
 
       <!-- ── Tech & DevOps ── -->
       <section class="cs-section cs-fade-in">
-        <div class="cs-section-label">4. Engineering & DevOps</div>
-        <h2>Full-Stack &amp; AWS Architecture</h2>
+        <div class="cs-section-label">4. Engineering & Architecture</div>
+        <h2>Full-Stack, Valhalla Routing &amp; Realtime Architecture</h2>
         <div class="cs-card">
           <p style="margin-bottom: 14px;">
-            <strong>Frontend Development:</strong> Built using React (via Vite) and packaged for mobile platforms using Ionic Capacitor. The real-time route animation is powered by the Google Maps JavaScript API.
+            <strong>Frontend &amp; Mobile Packaging:</strong> Modular Vite ES Modules SPA with OpenStreetMap / Leaflet mapping, separate Passenger &amp; Driver flows, a standalone desktop Admin Ops Portal (<code>/admin</code>), and Android Capacitor APK packaging.
           </p>
           <p style="margin-bottom: 14px;">
-            <strong>True Road-Aligned Pathfinding:</strong> The magic tech of Chalo. Unlike simple straight lines, the backend stores hundreds of intermediate coordinates for each route. The frontend interpolates these to animate the shuttle icon smoothly along the actual road curves.
+            <strong>2-Stage Hybrid Street Routing:</strong> Combines fast perpendicular corridor projection &amp; 1-transfer matching (Stage 1) with <strong>Valhalla → OSRM</strong> gali-level pedestrian routing and Turn-by-Turn maneuvers (Stage 2).
           </p>
           <p style="margin-bottom: 14px;">
-            <strong>Backend Architecture:</strong> A high-performance Node.js &amp; Express server backed by a fast SQLite database (<code>better-sqlite3</code>). User authentication and session management are handled securely via JWT and <code>bcryptjs</code>.
+            <strong>Privacy-First Backend &amp; Vyara AI:</strong> Node.js + Express backend with route-only SQLite (<code>routes</code>, <code>stops</code>, <code>path_points</code> — zero PII storage), ephemeral RAM WebSocket rooms (<code>/ws</code>) for live shuttles &amp; wait pins, and a grounded <strong>Vyara</strong> AI assistant powered by Groq.
           </p>
           <p>
-            <strong>AWS DevOps & Automation:</strong> The entire application stack is containerized using multi-stage Docker builds. Deployment is fully automated via a CI/CD pipeline using GitHub Actions. Pushing code triggers a workflow that builds the Docker image, pushes it to Amazon ECR, and automatically updates the Amazon ECS Task Definition to perform a rolling update without downtime.
+            <strong>Docker &amp; Two-Edition Setup:</strong> Containerized with Docker Compose (app + self-hosted Gujarat Valhalla service) and maintained on GitHub in two branches: <code>main</code> (clean real-data production edition) and <code>demo</code> (pre-seeded showcase edition).
           </p>
         </div>
         <div class="cs-tech-chips" style="margin-top: 24px;">
-          <span class="cs-tech-chip">React</span>
+          <span class="cs-tech-chip">Vite</span>
           <span class="cs-tech-chip">Node.js</span>
           <span class="cs-tech-chip">Express</span>
           <span class="cs-tech-chip">SQLite</span>
+          <span class="cs-tech-chip">Leaflet &amp; Valhalla</span>
+          <span class="cs-tech-chip">WebSocket (/ws)</span>
           <span class="cs-tech-chip">Docker</span>
-          <span class="cs-tech-chip">AWS ECS & ECR</span>
-          <span class="cs-tech-chip">GitHub Actions</span>
-          <span class="cs-tech-chip">Google Maps API</span>
+          <span class="cs-tech-chip">Capacitor APK</span>
         </div>
       </section>
 
@@ -344,13 +344,13 @@
       <!-- ── CTA Download ── -->
       <section class="cs-section cs-fade-in" style="margin: 60px 0; text-align: center; padding: 40px; background: rgba(14, 107, 255, 0.05); border-radius: 24px; border: 1px solid rgba(14, 107, 255, 0.1);">
         <h2 style="font-size: 28px; margin-bottom: 16px;">Experience Chalo</h2>
-        <p style="margin-bottom: 30px;">Download the fully functioning Android APK or check out the repository on GitHub.</p>
+        <p style="margin-bottom: 30px;">Download the Chalo Android APK or inspect both the Live and Demo editions on GitHub.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-          <a href="https://raw.githubusercontent.com/R-V-2003/RAHUL_MALI_PORTFOLIO.github.io/main/chalo.apk" style="display: inline-flex; align-items: center; gap: 10px; background: var(--primary); color: white; padding: 14px 32px; border-radius: 999px; text-decoration: none; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 10px 20px rgba(14, 107, 255, 0.2);">
+          <a href="./chalo.apk" download="CHALO.apk" style="display: inline-flex; align-items: center; gap: 10px; background: var(--primary); color: white; padding: 14px 32px; border-radius: 999px; text-decoration: none; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 10px 20px rgba(14, 107, 255, 0.2);">
             <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
             Download APK
           </a>
-          <a href="https://github.com/R-V-2003/CHALO" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.9); color: var(--primary); border: 1px solid rgba(14,107,255,0.25); padding: 14px 32px; border-radius: 999px; text-decoration: none; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 10px 24px rgba(14,107,255,0.06);">
+          <a href="https://github.com/R-V-2003/Chalo" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.9); color: var(--primary); border: 1px solid rgba(14,107,255,0.25); padding: 14px 32px; border-radius: 999px; text-decoration: none; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 10px 24px rgba(14,107,255,0.06);">
             <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.523-10-10-10z"/></svg>
             GitHub Repository
           </a>
