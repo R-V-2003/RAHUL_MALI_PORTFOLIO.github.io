@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamRadar AI Case Study | Rahul Mali</title>
+    <meta name="description" content="Case Study — ExamRadar AI, a qualification-based Indian government exam eligibility engine with a daily Gemini+RSS deduplicating Knowledge crawler and Groq mentor." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link href="./Rahul Mali _ Portfolio_files/css2" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f8fc;
+        --card: rgba(255, 255, 255, 0.9);
+        --glass-border: rgba(255, 255, 255, 0.7);
+        --primary: #1d4ed8;
+        --emerald: #047857;
+        --text-dark: #0f172a;
+        --text-muted: #475569;
+        --accent-gradient: linear-gradient(135deg, #60a5fa, #34d399);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: radial-gradient(circle at 50% 0%, #ffffff 0%, var(--bg) 100%);
+        color: var(--text-dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .back-btn {
+        position: fixed; top: 24px; left: 24px; z-index: 100;
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 20px; border-radius: 999px;
+        background: rgba(255,255,255,0.92); border: 1px solid rgba(255,255,255,0.75);
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        backdrop-filter: blur(20px);
+        text-decoration: none; color: var(--text-dark);
+        font-weight: 600; font-size: 13px;
+        transition: all 0.25s ease;
+      }
+      .back-btn:hover { transform: translateY(-2px); color: var(--primary); }
+      .back-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+      .cs-hero {
+        position: relative; width: 100%; min-height: 480px;
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; padding: 100px 24px 80px;
+      }
+      .cs-hero::before {
+        content: ""; position: absolute; inset: 0;
+        background: url('./examradar_mockup.png') center/cover no-repeat;
+        opacity: 0.16; z-index: 0;
+      }
+      .cs-hero-grid {
+        position: absolute; inset: 0;
+        background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 22px 22px; pointer-events: none; z-index: 1;
+      }
+      .cs-hero-content { position: relative; z-index: 2; text-align: center; max-width: 820px; }
+      .cs-hero-badge {
+        display: inline-block; padding: 6px 18px; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #fff; font-size: 11px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 24px;
+      }
+      .cs-hero h1 {
+        color: #fff; font-size: clamp(2.1rem, 5vw, 3.4rem);
+        font-weight: 800; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em;
+      }
+      .cs-hero h1 span { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+      .cs-hero-sub { color: rgba(255, 255, 255, 0.8); font-size: 17px; line-height: 1.65; max-width: 660px; margin: 0 auto; }
+      .cs-hero-meta {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+        background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px; padding: 20px; margin-top: 48px; backdrop-filter: blur(12px);
+      }
+      .cs-hero-meta-item { text-align: center; padding: 4px 14px; }
+      .cs-hero-meta-item:not(:last-child) { border-right: 1px solid rgba(255, 255, 255, 0.1); }
+      .cs-hero-meta-item dt { color: rgba(255, 255, 255, 0.55); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; }
+      .cs-hero-meta-item dd { color: #fff; font-weight: 600; font-size: 14.5px; margin-top: 6px; }
+
+      .cs-container { width: min(900px, 92vw); margin: 0 auto; padding: 0 24px; }
+      .cs-section { margin-top: 76px; }
+      .cs-section-label {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--primary); margin-bottom: 14px;
+      }
+      .cs-section-label::before { content: ""; width: 28px; height: 2px; background: var(--primary); border-radius: 2px; }
+      .cs-section h2 { font-size: 30px; font-weight: 800; margin-bottom: 20px; line-height: 1.25; }
+      .cs-section p { color: var(--text-muted); line-height: 1.8; font-size: 15.5px; margin-bottom: 18px; }
+
+      .cs-card {
+        padding: 36px; border-radius: 26px; background: var(--card);
+        border: 1px solid var(--glass-border); box-shadow: 0 20px 48px rgba(15, 23, 42, 0.05);
+      }
+
+      .cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+      .cs-grid-item {
+        padding: 28px; border-radius: 22px; background: #fff;
+        border: 1px solid #e2e8f0; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.03);
+      }
+      .cs-grid-item h4 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text-dark); }
+      .cs-grid-item p { font-size: 14px; line-height: 1.65; margin-bottom: 0; }
+
+      .screens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; margin-top: 24px; }
+      .screen-item {
+        background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+      }
+      .screen-item img { width: 100%; height: 210px; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid #e2e8f0; }
+      .screen-item-body { padding: 18px; }
+      .screen-item-body h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+      .screen-item-body p { font-size: 13.5px; line-height: 1.6; margin-bottom: 0; }
+
+      .cs-tech-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .cs-tech-chip {
+        padding: 9px 18px; border-radius: 999px; background: #fff;
+        border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600;
+      }
+
+      .cs-cta {
+        margin: 80px auto 60px; text-align: center; padding: 52px 32px; border-radius: 30px;
+        background: linear-gradient(135deg, rgba(29, 78, 216, 0.06), rgba(255,255,255,0.95));
+        border: 1px solid rgba(29, 78, 216, 0.14);
+      }
+      .cs-cta h3 { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+      .cs-cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+      .cs-cta-btn {
+        display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px; border-radius: 999px;
+        font-weight: 700; font-size: 14.5px; text-decoration: none;
+      }
+      .cs-cta-btn--primary { background: var(--primary); color: #fff; }
+      .cs-cta-btn--secondary { background: #fff; color: var(--primary); border: 1px solid rgba(29, 78, 216, 0.25); }
+      .cs-cta-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+      @media (max-width: 640px) {
+        .cs-hero-meta { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .cs-hero-meta-item:not(:last-child) { border-right: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back-btn" href="./index.html">
+      <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12Z"></path></svg>
+      Back to Portfolio
+    </a>
+
+    <section class="cs-hero">
+      <div class="cs-hero-grid"></div>
+      <div class="cs-hero-content">
+        <span class="cs-hero-badge">AI Automation &amp; Civic Tech</span>
+        <h1>ExamRadar AI &mdash; <span>Qualification to Govt Exams</span></h1>
+        <p class="cs-hero-sub">
+          An automated Indian government exam discovery platform where graduates enter their degree, branch, and age to immediately see eligible exams, powered by a daily deduplicating Gemini+RSS Knowledge crawler and a Groq AI eligibility mentor.
+        </p>
+        <dl class="cs-hero-meta">
+          <div class="cs-hero-meta-item"><dt>Role</dt><dd>Full-Stack &amp; AI Architect</dd></div>
+          <div class="cs-hero-meta-item"><dt>Automation</dt><dd>Daily GitHub Cron</dd></div>
+          <div class="cs-hero-meta-item"><dt>AI Engine</dt><dd>Gemini + Groq (8k RAG)</dd></div>
+          <div class="cs-hero-meta-item"><dt>Storage</dt><dd>Versioned Knowledge JSON</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs-container">
+      <section class="cs-section">
+        <div class="cs-section-label">1. Problem Statement</div>
+        <h2>Graduates Don't Know Which Govt Exams They Can Actually Take</h2>
+        <p>
+          Tech and general graduates (B.Tech CS/IT, BCA, Diploma, B.Sc, B.Com) often miss dozens of high-paying government and PSU exams—like ISRO ICRB, NIC Scientist-B, SEBI Grade A IT, AAI ATC, BARC OCES, and RPSC Programmer—simply because notifications are scattered across official PDFs and noisy sarkari websites with zero qualification-based filtering.
+        </p>
+        <p>
+          At the same time, dumping an ever-growing list of exam notices into a generic LLM hits prompt token limits and hallucinates deadlines. <strong>ExamRadar AI</strong> pairs deterministic eligibility rules with a self-updating, hash-deduplicated Knowledge Store.
+        </p>
+      </section>
+
+      <section class="cs-section">
+        <div class="cs-section-label">2. Automation Architecture</div>
+        <h2>Zero-Duplicate Knowledge Growth + Groq Token Safety</h2>
+        <div class="cs-grid">
+          <div class="cs-grid-item">
+            <h4>Daily RSS + Gemini Extractor</h4>
+            <p>GitHub Actions runs daily at 06:30 AM IST, pulling UPSC RSS, FreeJobAlert RSS, and Google News India govt exam feeds, structuring unseen notifications via Gemini Free API (with deterministic fallback).</p>
+          </div>
+          <div class="cs-grid-item">
+            <h4>SHA-256 Diff Deduplication</h4>
+            <p>Each exam entry stores a canonical content hash. Unchanged repeat notifications are skipped cleanly, while revised deadlines or vacancies update only changed fields in <code>knowledge/exams/</code>.</p>
+          </div>
+          <div class="cs-grid-item">
+            <h4>Deterministic Profile Matcher</h4>
+            <p>Maps degree equivalence hierarchies, engineering branches, aggregate percentages, and category age relaxations (OBC +3, SC/ST +5, PwBD +10) without relying on LLM guesswork.</p>
+          </div>
+          <div class="cs-grid-item">
+            <h4>Groq Free-Tier File RAG</h4>
+            <p>Slices only the top 3–5 profile-matched exams (~1,200 tokens) into Groq's context window—staying well inside Groq's 8,000 TPM free ceiling while replying in crisp bullet points.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <div class="cs-section-label">3. Product Experience</div>
+        <h2>Interface Walkthrough</h2>
+        <div class="screens-grid">
+          <div class="screen-item">
+            <img src="./examradar_mockup.png" alt="ExamRadar Eligible Exam Radar" />
+            <div class="screen-item-body">
+              <h4>Personalized Exam Radar</h4>
+              <p>Quick qualification presets (B.Tech CS, BCA, Diploma, Any Graduate) dynamically recalculate eligible exams, pay levels, and urgency badges.</p>
+            </div>
+          </div>
+          <div class="screen-item">
+            <img src="./examradar_pipeline.png" alt="ExamRadar Daily Automation & Changelog" />
+            <div class="screen-item-body">
+              <h4>Automation &amp; Knowledge Audit</h4>
+              <p>Transparently tracks every crawl run, added vs updated vs skipped-duplicate counts, and previews the auto-generated <code>KNOWLEDGE_MASTER.md</code>.</p>
+            </div>
+          </div>
+          <div class="screen-item">
+            <img src="./examradar_drawer.png" alt="ExamRadar Criteria Drawer & Groq AI Mentor" />
+            <div class="screen-item-body">
+              <h4>Criteria Drawer &amp; Groq Mentor</h4>
+              <p>Simplified bullet breakdown, structured syllabus topics, direct official links, GovPrep AI practice bridge, and context-aware Groq Q&amp;A.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <div class="cs-section-label">4. Tech Stack &amp; Ecosystem Link</div>
+        <div class="cs-card">
+          <p style="margin-bottom: 12px;">
+            <strong>Bridge to GovPrep AI:</strong> ExamRadar discovers *what* exams fit a user's qualification and *when* deadlines fall; IT/CS cadre exams link straight into <strong>GovPrep AI</strong> (<code>Exam-prep</code>) for timed mock tests and analytics.
+          </p>
+          <div class="cs-tech-chips">
+            <span class="cs-tech-chip">Node.js 22</span>
+            <span class="cs-tech-chip">Express</span>
+            <span class="cs-tech-chip">Vite</span>
+            <span class="cs-tech-chip">Gemini Free API</span>
+            <span class="cs-tech-chip">Groq AI</span>
+            <span class="cs-tech-chip">RSS Automation</span>
+            <span class="cs-tech-chip">GitHub Actions Cron</span>
+            <span class="cs-tech-chip">Docker + Render</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-cta">
+        <h3>Explore ExamRadar AI</h3>
+        <p style="color: var(--text-muted); max-width: 560px; margin: 0 auto;">Inspect the self-updating knowledge base, eligibility engine tests, and daily crawler workflow on GitHub.</p>
+        <div class="cs-cta-actions">
+          <a class="cs-cta-btn cs-cta-btn--primary" href="https://github.com/R-V-2003/ExamRadar" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.523-10-10-10z"/></svg>
+            GitHub Repository
+          </a>
+          <a class="cs-cta-btn cs-cta-btn--secondary" href="https://render.com/deploy?repo=https://github.com/R-V-2003/ExamRadar" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.414l-9.293 9.293-1.414-1.414L17.586 5H14Z"/></svg>
+            Deploy via Render Blueprint
+          </a>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -15,6 +15,7 @@ Welcome to the source code of my personal portfolio. If you're looking for stand
 - `case-study-ptenote.html`: A deep dive into the PTENote redesign.
 - `case-study-detnote.html`: The story behind the DetNote exam booking platform.
 - `case-study-chalo.html`: The journey of building the CHALO app (**[Live Demo on Render](https://chalo-app.onrender.com/)**).
+- `case-study-examradar.html`: Qualification-based Govt Exam Discovery &amp; Daily Knowledge Automation ([GitHub Repo](https://github.com/R-V-2003/ExamRadar)).
 - `case-study-examprep.html`: The case study for GovPrep AI (BCI-Prep).
 - `chalo.apk`: **[Download the Chalo APK here](https://raw.githubusercontent.com/R-V-2003/RAHUL_MALI_PORTFOLIO.github.io/main/chalo.apk)**.
 - `exam-prep.apk`: **[Download the BCI-Prep APK here](https://raw.githubusercontent.com/R-V-2003/RAHUL_MALI_PORTFOLIO.github.io/main/exam-prep.apk)**.
